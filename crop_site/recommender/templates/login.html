@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login - Crop Recommendation System{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ========== LOGIN SECTION ========== -->
+<section class="login-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-8 col-xl-6">
+                <!-- Login Card -->
+                <div class="login-card shadow-lg rounded-4 overflow-hidden">
+                    <div class="row g-0">
+                        <!-- Left Side - Form -->
+                        <div class="col-lg-7 p-4 p-md-5">
+                            <!-- Back to Home -->
+                            <a href="{% url 'home' %}" class="back-home-link mb-4 d-inline-flex align-items-center">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                Back to Home
+                            </a>
+                            
+                            <!-- Login Header -->
+                            <div class="login-header mb-4">
+                                <div class="login-icon text-center mb-3">
+                                    <i class="fas fa-user-circle fa-3x text-success"></i>
+                                </div>
+                                <h2 class="text-center fw-bold mb-2">Welcome Back</h2>
+                                <p class="text-muted text-center mb-0">
+                                    Sign in to your account to continue
+                                </p>
+                            </div>
+
+                            <!-- Login Form -->
+                            <form method="POST" action="{% url 'login' %}" class="login-form">
+                                {% csrf_token %}
+                                
+                                <!-- Display form errors -->
+                                {% if form.errors %}
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    <i class="fas fa-exclamation-circle me-2"></i>
+                                    Invalid username or password. Please try again.
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Display messages -->
+                                {% if messages %}
+                                {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                {% endfor %}
+                                {% endif %}
+
+                                <!-- Username Field -->
+                                <div class="form-group mb-3">
+                                    <label for="username" class="form-label fw-semibold">
+                                        <i class="fas fa-user me-2"></i>Username or Email
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light">
+                                            <i class="fas fa-envelope text-muted"></i>
+                                        </span>
+                                        <input type="text" 
+                                               class="form-control" 
+                                               id="username" 
+                                               name="username" 
+                                               placeholder="Enter your username or email"
+                                               required
+                                               autofocus>
+                                    </div>
+                                    <div class="form-text">Enter your registered username or email address</div>
+                                </div>
+
+                                <!-- Password Field -->
+                                <div class="form-group mb-4">
+                                    <label for="password" class="form-label fw-semibold">
+                                        <i class="fas fa-lock me-2"></i>Password
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light">
+                                            <i class="fas fa-key text-muted"></i>
+                                        </span>
+                                        <input type="password" 
+                                               class="form-control" 
+                                               id="password" 
+                                               name="password" 
+                                               placeholder="Enter your password"
+                                               required>
+                                        <button class="btn btn-outline-secondary toggle-password" type="button" id="togglePassword">
+            <i class="fas fa-eye"></i>
+        </button>
+                                    </div>
+                                    <div class="form-text">Enter your account password</div>
+                                </div>
+
+                                <!-- Remember Me & Forgot Password -->
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="remember_me" name="remember_me">
+                                        <label class="form-check-label" for="remember_me">
+                                            Remember me
+                                        </label>
+                                    </div>
+                                    <a href="#" class="forgot-password-link text-decoration-none">
+                                        Forgot Password?
+                                    </a>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="d-grid mb-4">
+                                    <button type="submit" class="btn btn-success btn-lg fw-bold">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                    </button>
+                                </div>
+
+                                <!-- Divider -->
+                                <div class="divider mb-4">
+                                    <span class="divider-text">or continue with</span>
+                                </div>
+
+                                <!-- Social Login (Optional) -->
+                                <div class="social-login mb-4">
+                                    <div class="row g-2">
+                                        <div class="col">
+                                            <a href="#" class="btn btn-outline-dark w-100">
+                                                <i class="fab fa-google me-2"></i>Google
+                                            </a>
+                                        </div>
+                                        <div class="col">
+                                            <a href="#" class="btn btn-outline-primary w-100">
+                                                <i class="fab fa-facebook-f me-2"></i>Facebook
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sign Up Link -->
+                                <div class="text-center">
+                                    <p class="mb-0">
+                                        Don't have an account?
+                                        <a href="{% url 'signup' %}" class="signup-link fw-bold text-decoration-none">
+                                            Sign up here
+                                        </a>
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Right Side - Welcome Message -->
+                        <div class="col-lg-5 login-welcome d-none d-lg-block">
+                            <div class="login-welcome-content h-100 p-4 p-md-5 d-flex flex-column justify-content-center">
+                                <div class="welcome-icon mb-4">
+                                    <i class="fas fa-seedling fa-4x text-white"></i>
+                                </div>
+                                <h3 class="text-white fw-bold mb-3">Smart Crop Recommendation</h3>
+                                <p class="text-white-50 mb-4">
+                                    Access personalized crop predictions, view your history, and get AI-powered insights for better farming decisions.
+                                </p>
+                                <ul class="login-features list-unstyled">
+                                    <li class="mb-3">
+                                        <i class="fas fa-check-circle me-2 text-success"></i>
+                                        <span class="text-white">AI-Powered Predictions</span>
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-check-circle me-2 text-success"></i>
+                                        <span class="text-white">Secure Data Storage</span>
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-check-circle me-2 text-success"></i>
+                                        <span class="text-white">Detailed Analytics</span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-check-circle me-2 text-success"></i>
+                                        <span class="text-white">24/7 Support</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Notice -->
+                <div class="security-notice mt-4 text-center">
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        Your data is protected with 256-bit SSL encryption. We never share your personal information.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========== END LOGIN SECTION ========== -->
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/login.js' %}"></script>
+{% endblock %}

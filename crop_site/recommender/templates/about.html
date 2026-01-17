@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us - Smart Crop Recommendation{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ========== HERO SECTION ========== -->
+<section class="about-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Growing Smarter, 
+                        <span class="highlight">Together</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        We're revolutionizing agriculture with AI-powered insights to help farmers 
+                        make better decisions and increase their yields sustainably.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-leaf"></i>
+                            <div>
+                                <h3>5000+</h3>
+                                <p>Farmers Helped</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h3>95%</h3>
+                                <p>Accuracy Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image">
+                    <img src="{% static 'images/carousel4.png' %}" alt="About Us" class="img-fluid">
+                    <div class="floating-badge">
+                        <i class="fas fa-award"></i>
+                        <span>Trusted Platform</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== MISSION SECTION ========== -->
+<section class="mission-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Our Mission & Vision</h2>
+            <p class="section-subtitle">Driving sustainable agriculture through technology</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To empower farmers with AI-driven crop recommendations that increase productivity, 
+                    reduce waste, and promote sustainable farming practices worldwide.</p>
+                    <ul class="mission-list">
+                        <li><i class="fas fa-check"></i> Democratize agricultural technology</li>
+                        <li><i class="fas fa-check"></i> Promote sustainable farming</li>
+                        <li><i class="fas fa-check"></i> Bridge the digital divide in agriculture</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="vision-card">
+                    <div class="vision-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>To create a world where every farmer, regardless of scale or location, 
+                    has access to intelligent farming tools that optimize resources and maximize yields.</p>
+                    <div class="vision-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-globe"></i>
+                            <span>Global Impact</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-robot"></i>
+                            <span>AI Integration</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-handshake"></i>
+                            <span>Community First</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== TEAM SECTION ========== -->
+<section class="team-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Meet Our Team</h2>
+            <p class="section-subtitle">The passionate minds behind our platform</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="team-card">
+                    <div class="team-img">
+                        <img src="{% static 'images/carousel1.png' %}" alt="Team Member">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h4>Rajesh Kumar</h4>
+                        <p class="team-role">Lead Data Scientist</p>
+                        <p class="team-desc">10+ years in agricultural data analysis</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="team-card">
+                    <div class="team-img">
+                        <img src="{% static 'images/carousel2.png' %}" alt="Team Member">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h4>Priya Sharma</h4>
+                        <p class="team-role">Agricultural Expert</p>
+                        <p class="team-desc">Specialist in sustainable farming practices</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="team-card">
+                    <div class="team-img">
+                        <img src="{% static 'images/carousel3.png' %}" alt="Team Member">
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h4>Amit Patel</h4>
+                        <p class="team-role">Software Architect</p>
+                        <p class="team-desc">Building scalable agricultural solutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== VALUES SECTION ========== -->
+<section class="values-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Our Core Values</h2>
+            <p class="section-subtitle">Principles that guide everything we do</p>
+        </div>
+        
+        <div class="values-container">
+            <div class="value-item" data-value="1">
+                <div class="value-icon">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <h4>Sustainability</h4>
+                <p>Promoting farming practices that protect our environment for future generations.</p>
+            </div>
+            
+            <div class="value-item" data-value="2">
+                <div class="value-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h4>Integrity</h4>
+                <p>Transparent algorithms and honest recommendations you can trust.</p>
+            </div>
+            
+            <div class="value-item" data-value="3">
+                <div class="value-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4>Community</h4>
+                <p>Building tools that serve farmers and agricultural communities first.</p>
+            </div>
+            
+            <div class="value-item" data-value="4">
+                <div class="value-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h4>Innovation</h4>
+                <p>Continuously improving our technology to serve farmers better.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== TIMELINE SECTION ========== -->
+<section class="timeline-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Our Journey</h2>
+            <p class="section-subtitle">Milestones in our agricultural revolution</p>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">2020</div>
+                <div class="timeline-content">
+                    <h4>Project Inception</h4>
+                    <p>Started research on AI applications in agriculture with a small team of experts.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2021</div>
+                <div class="timeline-content">
+                    <h4>Beta Launch</h4>
+                    <p>Released first version to 100 farmers in pilot regions. Achieved 85% accuracy.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2022</div>
+                <div class="timeline-content">
+                    <h4>Major Update</h4>
+                    <p>Integrated weather APIs and market data. Expanded to 5,000+ users.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2023</div>
+                <div class="timeline-content">
+                    <h4>Mobile App Launch</h4>
+                    <p>Released mobile applications for Android and iOS platforms.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2024</div>
+                <div class="timeline-content">
+                    <h4>Global Expansion</h4>
+                    <p>Expanded services to 3 new countries with localized crop recommendations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CTA SECTION ========== -->
+<section class="about-cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Join the Agricultural Revolution</h2>
+            <p>Be part of our mission to transform farming with technology</p>
+            <div class="cta-buttons">
+                <a href="{% url 'signup' %}" class="btn btn-primary">
+                    <i class="fas fa-user-plus me-2"></i>Join Now
+                </a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-light">
+                    <i class="fas fa-envelope me-2"></i>Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/about.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,692 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Crop Analysis - Smart Recommendation{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/crop_analysis.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ========== ANALYSIS HERO ========== -->
+<section class="analysis-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Smart Crop <span class="highlight">Analysis</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Get AI-powered crop recommendations based on soil parameters, 
+                        weather conditions, and market trends. Maximize your yield with data-driven insights.
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h3>95%</h3>
+                                <p>Accuracy Rate</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-leaf"></i>
+                            <div>
+                                <h3>50+</h3>
+                                <p>Crop Varieties</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h3>5,000+</h3>
+                                <p>Analyses Done</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="hero-image">
+                    <img src="{% static 'images/carousel3.png' %}"
+                         alt="Crop Analysis" class="img-fluid">
+                    <div class="floating-badge">
+                        <i class="fas fa-brain"></i>
+                        <span>AI-Powered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== ANALYSIS FORM ========== -->
+<section class="analysis-form-section" id="analysis-form">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Enter Your Farm Parameters</h2>
+            <p class="section-subtitle">Fill in the details below to get personalized crop recommendations</p>
+        </div>
+        
+        <div class="form-wrapper">
+            <form id="cropAnalysisForm" method="POST" action="#">
+                {% csrf_token %}
+                
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h4><i class="fas fa-user me-2"></i>Personal Information</h4>
+                        <p class="section-subtitle">Tell us about yourself</p>
+                    </div>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="farmerName">
+                                    <i class="fas fa-user-circle"></i> Farmer Name
+                                </label>
+                                <input type="text" 
+                                       id="farmerName" 
+                                       name="farmer_name" 
+                                       class="form-control"
+                                       placeholder="Enter your full name"
+                                       required>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="location">
+                                    <i class="fas fa-map-marker-alt"></i> Farm Location
+                                </label>
+                                <input type="text" 
+                                       id="location" 
+                                       name="location" 
+                                       class="form-control"
+                                       placeholder="City, State"
+                                       required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Soil Parameters -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h4><i class="fas fa-mountain me-2"></i>Soil Parameters</h4>
+                        <p class="section-subtitle">Enter your soil analysis details</p>
+                    </div>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="form-group">
+                                <label for="nitrogen">
+                                    <i class="fas fa-flask"></i> Nitrogen (N) - ppm
+                                    <span class="info-tooltip" data-bs-toggle="tooltip" 
+                                          title="Nitrogen content in parts per million">
+                                        <i class="fas fa-info-circle"></i>
+                                    </span>
+                                </label>
+                                <input type="number" 
+                                       id="nitrogen" 
+                                       name="nitrogen" 
+                                       class="form-control"
+                                       min="0" 
+                                       max="200" 
+                                       step="0.1"
+                                       placeholder="0-200 ppm"
+                                       required>
+                                <div class="range-indicator">
+                                    <small class="range-min">0</small>
+                                    <input type="range" class="range-slider" min="0" max="200" step="0.1" id="nitrogenSlider">
+                                    <small class="range-max">200</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 col-lg-4">
+                            <div class="form-group">
+                                <label for="phosphorus">
+                                    <i class="fas fa-flask"></i> Phosphorus (P) - ppm
+                                    <span class="info-tooltip" data-bs-toggle="tooltip" 
+                                          title="Phosphorus content in parts per million">
+                                        <i class="fas fa-info-circle"></i>
+                                    </span>
+                                </label>
+                                <input type="number" 
+                                       id="phosphorus" 
+                                       name="phosphorus" 
+                                       class="form-control"
+                                       min="0" 
+                                       max="200" 
+                                       step="0.1"
+                                       placeholder="0-200 ppm"
+                                       required>
+                                <div class="range-indicator">
+                                    <small class="range-min">0</small>
+                                    <input type="range" class="range-slider" min="0" max="200" step="0.1" id="phosphorusSlider">
+                                    <small class="range-max">200</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 col-lg-4">
+                            <div class="form-group">
+                                <label for="potassium">
+                                    <i class="fas fa-flask"></i> Potassium (K) - ppm
+                                    <span class="info-tooltip" data-bs-toggle="tooltip" 
+                                          title="Potassium content in parts per million">
+                                        <i class="fas fa-info-circle"></i>
+                                    </span>
+                                </label>
+                                <input type="number" 
+                                       id="potassium" 
+                                       name="potassium" 
+                                       class="form-control"
+                                       min="0" 
+                                       max="200" 
+                                       step="0.1"
+                                       placeholder="0-200 ppm"
+                                       required>
+                                <div class="range-indicator">
+                                    <small class="range-min">0</small>
+                                    <input type="range" class="range-slider" min="0" max="200" step="0.1" id="potassiumSlider">
+                                    <small class="range-max">200</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="ph">
+                                    <i class="fas fa-vial"></i> pH Level
+                                    <span class="info-tooltip" data-bs-toggle="tooltip" 
+                                          title="Soil acidity/alkalinity (0-14)">
+                                        <i class="fas fa-info-circle"></i>
+                                    </span>
+                                </label>
+                                <input type="number" 
+                                       id="ph" 
+                                       name="ph" 
+                                       class="form-control"
+                                       min="0" 
+                                       max="14" 
+                                       step="0.1"
+                                       placeholder="0-14"
+                                       required>
+                                <div class="range-indicator">
+                                    <small class="range-min">0</small>
+                                    <input type="range" class="range-slider" min="0" max="14" step="0.1" id="phSlider">
+                                    <small class="range-max">14</small>
+                                </div>
+                                <div class="ph-scale">
+                                    <span class="scale-label acidic">Acidic</span>
+                                    <span class="scale-label neutral">Neutral</span>
+                                    <span class="scale-label alkaline">Alkaline</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="rainfall">
+                                    <i class="fas fa-cloud-rain"></i> Rainfall (mm)
+                                    <span class="info-tooltip" data-bs-toggle="tooltip" 
+                                          title="Annual rainfall in millimeters">
+                                        <i class="fas fa-info-circle"></i>
+                                    </span>
+                                </label>
+                                <input type="number" 
+                                       id="rainfall" 
+                                       name="rainfall" 
+                                       class="form-control"
+                                       min="0" 
+                                       max="5000" 
+                                       step="10"
+                                       placeholder="Annual rainfall"
+                                       required>
+                                <div class="range-indicator">
+                                    <small class="range-min">0</small>
+                                    <input type="range" class="range-slider" min="0" max="5000" step="10" id="rainfallSlider">
+                                    <small class="range-max">5000</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Weather & Climate -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h4><i class="fas fa-cloud-sun me-2"></i>Weather & Climate</h4>
+                        <p class="section-subtitle">Current weather conditions</p>
+                    </div>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="temperature">
+                                    <i class="fas fa-thermometer-half"></i> Temperature (°C)
+                                </label>
+                                <div class="input-group">
+                                    <input type="number" 
+                                           id="temperature" 
+                                           name="temperature" 
+                                           class="form-control"
+                                           min="-10" 
+                                           max="50" 
+                                           step="0.1"
+                                           placeholder="Temperature in Celsius"
+                                           required>
+                                    <span class="input-group-text">°C</span>
+                                </div>
+                                <div class="range-indicator">
+                                    <small class="range-min">-10°C</small>
+                                    <input type="range" class="range-slider" min="-10" max="50" step="0.1" id="temperatureSlider">
+                                    <small class="range-max">50°C</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="humidity">
+                                    <i class="fas fa-tint"></i> Humidity (%)
+                                </label>
+                                <div class="input-group">
+                                    <input type="number" 
+                                           id="humidity" 
+                                           name="humidity" 
+                                           class="form-control"
+                                           min="0" 
+                                           max="100" 
+                                           step="1"
+                                           placeholder="Relative humidity"
+                                           required>
+                                    <span class="input-group-text">%</span>
+                                </div>
+                                <div class="range-indicator">
+                                    <small class="range-min">0%</small>
+                                    <input type="range" class="range-slider" min="0" max="100" step="1" id="humiditySlider">
+                                    <small class="range-max">100%</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Parameters -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h4><i class="fas fa-sliders-h me-2"></i>Additional Parameters</h4>
+                        <p class="section-subtitle">Additional farming details</p>
+                    </div>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="season">
+                                    <i class="fas fa-calendar-alt"></i> Season
+                                </label>
+                                <select id="season" name="season" class="form-control" required>
+                                    <option value="" disabled selected>Select season</option>
+                                    <option value="kharif">Kharif (Monsoon)</option>
+                                    <option value="rabi">Rabi (Winter)</option>
+                                    <option value="zaid">Zaid (Summer)</option>
+                                    <option value="spring">Spring</option>
+                                    <option value="summer">Summer</option>
+                                    <option value="autumn">Autumn</option>
+                                    <option value="winter">Winter</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="soil_type">
+                                    <i class="fas fa-seedling"></i> Soil Type
+                                </label>
+                                <select id="soil_type" name="soil_type" class="form-control" required>
+                                    <option value="" disabled selected>Select soil type</option>
+                                    <option value="clay">Clay</option>
+                                    <option value="sandy">Sandy</option>
+                                    <option value="loamy">Loamy</option>
+                                    <option value="black">Black Cotton</option>
+                                    <option value="red">Red Soil</option>
+                                    <option value="alluvial">Alluvial</option>
+                                    <option value="laterite">Laterite</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="crop_type">
+                                    <i class="fas fa-wheat"></i> Preferred Crop Type
+                                </label>
+                                <select id="crop_type" name="crop_type" class="form-control">
+                                    <option value="" selected>Any (Auto-detect)</option>
+                                    <option value="cereals">Cereals</option>
+                                    <option value="pulses">Pulses</option>
+                                    <option value="vegetables">Vegetables</option>
+                                    <option value="fruits">Fruits</option>
+                                    <option value="cash">Cash Crops</option>
+                                    <option value="plantation">Plantation</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="irrigation">
+                                    <i class="fas fa-water"></i> Irrigation Type
+                                </label>
+                                <select id="irrigation" name="irrigation" class="form-control" required>
+                                    <option value="" disabled selected>Select irrigation type</option>
+                                    <option value="rainfed">Rainfed</option>
+                                    <option value="irrigated">Irrigated</option>
+                                    <option value="drip">Drip Irrigation</option>
+                                    <option value="sprinkler">Sprinkler</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline-secondary" id="resetForm">
+                        <i class="fas fa-redo me-2"></i>Reset Form
+                    </button>
+                    
+                    <div class="action-group">
+                        <button type="button" class="btn btn-outline-primary" id="saveDraft">
+                            <i class="fas fa-save me-2"></i>Save Draft
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="analyzeBtn">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            <span id="submitText">Analyze & Recommend</span>
+                            <div class="spinner" id="submitSpinner"></div>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ========== RESULTS SECTION (Initially Hidden) ========== -->
+<section class="results-section" id="resultsSection" style="display: none;">
+    <div class="container">
+        <div class="results-header">
+            <h2 class="results-title">
+                <i class="fas fa-chart-pie me-2"></i>
+                Analysis Results
+            </h2>
+            <button class="btn btn-outline-secondary" id="backToForm">
+                <i class="fas fa-arrow-left me-2"></i>Edit Parameters
+            </button>
+        </div>
+        
+        <!-- Results Summary -->
+        <div class="results-summary">
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="summary-content">
+                    <h4>Recommended Crop</h4>
+                    <h3 id="recommendedCrop">Rice</h3>
+                    <p class="summary-subtitle">Best suited for your conditions</p>
+                </div>
+            </div>
+            
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="summary-content">
+                    <h4>Confidence Score</h4>
+                    <h3 id="confidenceScore">92%</h3>
+                    <p class="summary-subtitle">Prediction accuracy</p>
+                </div>
+            </div>
+            
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="summary-content">
+                    <h4>Best Season</h4>
+                    <h3 id="bestSeason">Kharif</h3>
+                    <p class="summary-subtitle">Optimal planting time</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Detailed Results -->
+        <div class="row g-4">
+            <!-- Top Recommendations -->
+            <div class="col-lg-8">
+                <div class="results-card">
+                    <div class="card-header">
+                        <h4><i class="fas fa-trophy me-2"></i>Top Recommendations</h4>
+                        <p>Ranked by suitability score</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="recommendations-list" id="recommendationsList">
+                            <!-- Will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Insights -->
+                <div class="results-card">
+                    <div class="card-header">
+                        <h4><i class="fas fa-lightbulb me-2"></i>AI Insights</h4>
+                        <p>Key findings from the analysis</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="insights-list" id="insightsList">
+                            <!-- Will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts & Stats -->
+            <div class="col-lg-4">
+                <div class="results-card">
+                    <div class="card-header">
+                        <h4><i class="fas fa-chart-bar me-2"></i>Crop Comparison</h4>
+                        <p>Suitability scores</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="cropComparisonChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Soil Health -->
+                <div class="results-card">
+                    <div class="card-header">
+                        <h4><i class="fas fa-flask me-2"></i>Soil Health Score</h4>
+                        <p>Nutrient analysis</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="soil-score">
+                            <div class="score-circle">
+                                <div class="circle-progress" id="soilScoreCircle"></div>
+                                <div class="score-text">85%</div>
+                            </div>
+                            <div class="soil-nutrients">
+                                <div class="nutrient-item">
+                                    <span class="nutrient-label">Nitrogen</span>
+                                    <div class="nutrient-bar">
+                                        <div class="nutrient-fill" style="width: 75%"></div>
+                                    </div>
+                                    <span class="nutrient-value">75%</span>
+                                </div>
+                                <div class="nutrient-item">
+                                    <span class="nutrient-label">Phosphorus</span>
+                                    <div class="nutrient-bar">
+                                        <div class="nutrient-fill" style="width: 82%"></div>
+                                    </div>
+                                    <span class="nutrient-value">82%</span>
+                                </div>
+                                <div class="nutrient-item">
+                                    <span class="nutrient-label">Potassium</span>
+                                    <div class="nutrient-bar">
+                                        <div class="nutrient-fill" style="width: 68%"></div>
+                                    </div>
+                                    <span class="nutrient-value">68%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+       <!-- Export & Share -->
+<div class="export-actions">
+    <h5>Export Results:</h5>
+    <div class="export-buttons">
+        <button class="btn btn-outline-primary" id="exportPdf">
+            <i class="fas fa-file-pdf me-2"></i>PDF Report
+        </button>
+        <button class="btn btn-outline-success" id="exportExcel">
+            <i class="fas fa-file-excel me-2"></i>Excel Data
+        </button>
+        <button class="btn btn-outline-info" id="shareResults">
+            <i class="fas fa-share-alt me-2"></i>Share Results
+        </button>
+        <button class="btn btn-outline-secondary" id="saveHistory">
+            <i class="fas fa-history me-2"></i>Save to History
+        </button>
+    </div>
+    
+    <!-- Share Modal -->
+    <div class="modal fade" id="shareModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Share Analysis Results</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="share-options">
+                        <div class="share-option">
+                            <button class="btn btn-outline-primary w-100" id="copyLink">
+                                <i class="fas fa-link me-2"></i>Copy Link
+                            </button>
+                        </div>
+                        <div class="share-option">
+                            <button class="btn btn-outline-info w-100" id="shareEmail">
+                                <i class="fas fa-envelope me-2"></i>Email
+                            </button>
+                        </div>
+                        <div class="share-option">
+                            <button class="btn btn-outline-success w-100" id="shareWhatsApp">
+                                <i class="fab fa-whatsapp me-2"></i>WhatsApp
+                            </button>
+                        </div>
+                        <div class="share-option">
+                            <button class="btn btn-outline-primary w-100" id="shareFacebook">
+                                <i class="fab fa-facebook me-2"></i>Facebook
+                            </button>
+                        </div>
+                        <div class="share-option">
+                            <button class="btn btn-outline-info w-100" id="shareTwitter">
+                                <i class="fab fa-twitter me-2"></i>Twitter
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="share-link mt-3">
+                        <label class="form-label">Shareable Link:</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="shareableLink" 
+                                   value="https://croprecommend.com/analysis/123456" readonly>
+                            <button class="btn btn-primary" id="copyLinkBtn">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Download Progress -->
+    <div id="downloadProgress" style="display: none; margin-top: 15px;">
+        <div class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                 role="progressbar" style="width: 0%"></div>
+        </div>
+        <p class="text-center mt-2 mb-0" id="downloadStatus"></p>
+    </div>
+</div>
+    </div>
+</section>
+
+<!-- ========== CROPS DATABASE ========== -->
+<section class="crops-database">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Crop Database</h2>
+            <p class="section-subtitle">Browse through our comprehensive crop information</p>
+        </div>
+        
+        <div class="crops-filter">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">All Crops</button>
+                <button class="filter-btn" data-category="cereals">Cereals</button>
+                <button class="filter-btn" data-category="pulses">Pulses</button>
+                <button class="filter-btn" data-category="vegetables">Vegetables</button>
+                <button class="filter-btn" data-category="fruits">Fruits</button>
+                <button class="filter-btn" data-category="cash">Cash Crops</button>
+            </div>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="cropSearch" placeholder="Search crops...">
+            </div>
+        </div>
+        
+        <div class="crops-grid" id="cropsGrid">
+            <!-- Will be populated by JS -->
+        </div>
+    </div>
+</section>
+
+<!-- ========== ANALYSIS CTA ========== -->
+<section class="analysis-cta">
+    <div class="container">
+        <div class="cta-content text-center">
+            <h2>Ready to Optimize Your Farming?</h2>
+            <p>Get personalized recommendations and increase your yield with smart analysis</p>
+            <div class="cta-buttons">
+                <a href="#analysis-form" class="btn btn-light">
+                    <i class="fas fa-chart-bar me-2"></i>Start New Analysis
+                </a>
+                <a href="{% url 'signup' %}" class="btn btn-outline-light">
+                    <i class="fas fa-user-plus me-2"></i>Create Account
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block page_js %}
+<!-- Chart.js for graphs -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{% static 'js/crop_analysis.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+   
+{% endblock %}

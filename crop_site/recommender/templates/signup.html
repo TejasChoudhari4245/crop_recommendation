@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign Up - Crop Recommendation System{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ========== SIGNUP SECTION ========== -->
+<section class="signup-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-8 col-xl-6">
+                <!-- Signup Card -->
+                <div class="signup-card shadow-lg rounded-4 overflow-hidden">
+                    <div class="row g-0">
+                        <!-- Left Side - Welcome Message -->
+                        <div class="col-lg-5 signup-welcome d-none d-lg-block">
+                            <div class="signup-welcome-content h-100 p-4 p-md-5 d-flex flex-column justify-content-center">
+                                <div class="welcome-icon mb-4">
+                                    <i class="fas fa-user-plus fa-4x text-white"></i>
+                                </div>
+                                <h3 class="text-white fw-bold mb-3">Join Our Community</h3>
+                                <p class="text-white-50 mb-4">
+                                    Create your account to unlock AI-powered crop recommendations and improve your farming decisions.
+                                </p>
+                                <ul class="signup-benefits list-unstyled">
+                                    <li class="mb-3">
+                                        <i class="fas fa-check-circle me-2 text-success"></i>
+                                        <span class="text-white">Personalized Crop Predictions</span>
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-check-circle me-2 text-success"></i>
+                                        <span class="text-white">Save & Track Predictions</span>
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-check-circle me-2 text-success"></i>
+                                        <span class="text-white">AI-Powered Insights</span>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-check-circle me-2 text-success"></i>
+                                        <span class="text-white">24/7 Expert Support</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right Side - Form -->
+                        <div class="col-lg-7 p-4 p-md-5">
+                            <!-- Back to Home -->
+                            <a href="{% url 'home' %}" class="back-home-link mb-4 d-inline-flex align-items-center">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                Back to Home
+                            </a>
+                            
+                            <!-- Signup Header -->
+                            <div class="signup-header mb-4">
+                                <div class="signup-icon text-center mb-3">
+                                    <i class="fas fa-user-plus fa-3x text-success"></i>
+                                </div>
+                                <h2 class="text-center fw-bold mb-2">Create Account</h2>
+                                <p class="text-muted text-center mb-0">
+                                    Join thousands of farmers making smarter decisions
+                                </p>
+                            </div>
+
+                            <!-- Signup Form -->
+                            <form method="POST" action="{% url 'signup' %}" class="signup-form" id="signupForm">
+                                {% csrf_token %}
+                                
+                                <!-- Display form errors -->
+                                {% if form.errors %}
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    <i class="fas fa-exclamation-circle me-2"></i>
+                                    Please correct the errors below.
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Display messages -->
+                                {% if messages %}
+                                {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                {% endfor %}
+                                {% endif %}
+
+                                <!-- Username Field -->
+                                <div class="form-group mb-3">
+                                    <label for="id_username" class="form-label fw-semibold">
+                                        <i class="fas fa-user me-2"></i>Username
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light">
+                                            <i class="fas fa-at text-muted"></i>
+                                        </span>
+                                        <input type="text" 
+                                               class="form-control {% if form.username.errors %}is-invalid{% endif %}" 
+                                               id="id_username" 
+                                               name="username" 
+                                               placeholder="Choose a username"
+                                               value="{{ form.username.value|default:'' }}"
+                                               required
+                                               autofocus>
+                                    </div>
+                                    {% if form.username.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.username.errors %}
+                                        {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                    <div class="form-text">Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</div>
+                                </div>
+
+                                <!-- Password1 Field -->
+                                <div class="form-group mb-3">
+                                    <label for="id_password1" class="form-label fw-semibold">
+                                        <i class="fas fa-lock me-2"></i>Password
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light">
+                                            <i class="fas fa-key text-muted"></i>
+                                        </span>
+                                        <input type="password" 
+                                               class="form-control {% if form.password1.errors %}is-invalid{% endif %}" 
+                                               id="id_password1" 
+                                               name="password1" 
+                                               placeholder="Create a strong password"
+                                               required>
+                                        <button class="btn btn-outline-secondary toggle-password" type="button" data-target="id_password1">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    {% if form.password1.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.password1.errors %}
+                                        {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                    <div class="form-text">
+                                        <ul class="password-requirements list-unstyled mt-2">
+                                            <li class="requirement" data-requirement="length">
+                                                <i class="fas fa-circle me-2 text-danger"></i>
+                                                At least 8 characters
+                                            </li>
+                                            <li class="requirement" data-requirement="not-common">
+                                                <i class="fas fa-circle me-2 text-danger"></i>
+                                                Not too common
+                                            </li>
+                                            <li class="requirement" data-requirement="not-numeric">
+                                                <i class="fas fa-circle me-2 text-danger"></i>
+                                                Not entirely numeric
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Password2 Field -->
+                                <div class="form-group mb-4">
+                                    <label for="id_password2" class="form-label fw-semibold">
+                                        <i class="fas fa-lock me-2"></i>Confirm Password
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light">
+                                            <i class="fas fa-key text-muted"></i>
+                                        </span>
+                                        <input type="password" 
+                                               class="form-control {% if form.password2.errors %}is-invalid{% endif %}" 
+                                               id="id_password2" 
+                                               name="password2" 
+                                               placeholder="Confirm your password"
+                                               required>
+                                        <button class="btn btn-outline-secondary toggle-password" type="button" data-target="id_password2">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    {% if form.password2.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.password2.errors %}
+                                        {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                    <div class="form-text">Enter the same password as before, for verification.</div>
+                                </div>
+
+                                <!-- Terms & Conditions -->
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the 
+                                        <a href="#" class="text-success fw-semibold text-decoration-none">Terms of Service</a> 
+                                        and 
+                                        <a href="#" class="text-success fw-semibold text-decoration-none">Privacy Policy</a>
+                                    </label>
+                                    <div class="invalid-feedback" id="termsError">
+                                        You must agree to the terms and conditions
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="d-grid mb-4">
+                                    <button type="submit" class="btn btn-success btn-lg fw-bold" id="signupBtn">
+                                        <i class="fas fa-user-plus me-2"></i>Create Account
+                                    </button>
+                                </div>
+
+                                <!-- Divider -->
+                                <div class="divider mb-4">
+                                    <span class="divider-text">or sign up with</span>
+                                </div>
+
+                                <!-- Social Signup (Optional) -->
+                                <div class="social-signup mb-4">
+                                    <div class="row g-2">
+                                        <div class="col">
+                                            <a href="#" class="btn btn-outline-dark w-100">
+                                                <i class="fab fa-google me-2"></i>Google
+                                            </a>
+                                        </div>
+                                        <div class="col">
+                                            <a href="#" class="btn btn-outline-primary w-100">
+                                                <i class="fab fa-facebook-f me-2"></i>Facebook
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Login Link -->
+                                <div class="text-center">
+                                    <p class="mb-0">
+                                        Already have an account?
+                                        <a href="{% url 'login' %}" class="login-link fw-bold text-decoration-none">
+                                            Login here
+                                        </a>
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Notice -->
+                <div class="security-notice mt-4 text-center">
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        Your information is securely encrypted and never shared with third parties.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ========== END SIGNUP SECTION ========== -->
+{% endblock %}
+
+{% comment %} {% block page_js %}
+<script src="{% static 'js/signup.js' %}"></script>
+{% endblock %} {% endcomment %}
+
+{% block page_js %}
+<script src="{% static 'js/signup.js' %}"></script>
+<script>
+    // Test if external JS loads
+    console.log("Testing: Base page JS loaded");
+    
+    // Test if your file loads
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log("Testing: External JS file loaded successfully!");
+        
+        // Try to execute a simple function
+        const testElement = document.createElement('div');
+        testElement.id = 'test-element';
+        testElement.textContent = 'JS is working!';
+        document.body.appendChild(testElement);
+    });
+</script>
+{% endblock %}

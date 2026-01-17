@@ -1,0 +1,649 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}User Guide - Smart Crop Recommendation{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/guide.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ========== HERO SECTION ========== -->
+<section class="guide-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        User <span class="highlight">Guide</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Learn how to use our Crop Recommendation System effectively.
+                        From making predictions to understanding results, we've got you covered.
+                    </p>
+                    
+                    <div class="guide-actions">
+                        <a href="#quick-start" class="btn btn-primary">
+                            <i class="fas fa-rocket me-2"></i>Quick Start
+                        </a>
+                        <a href="#video-tutorial" class="btn btn-outline-light">
+                            <i class="fas fa-video me-2"></i>Watch Tutorial
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="hero-image">
+                    <img src="{% static 'images/guide.jpg' %}" alt="Guide Hero" class="img-fluid" style="border-radius: 12px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== NAVIGATION MENU ========== -->
+<section class="guide-nav">
+    <div class="container">
+        <div class="guide-menu">
+            <a href="#quick-start" class="guide-nav-item">
+                <i class="fas fa-rocket"></i>
+                <span>Quick Start</span>
+            </a>
+            <a href="#how-it-works" class="guide-nav-item">
+                <i class="fas fa-cogs"></i>
+                <span>How It Works</span>
+            </a>
+            <a href="#prediction-guide" class="guide-nav-item">
+                <i class="fas fa-leaf"></i>
+                <span>Making Predictions</span>
+            </a>
+            <a href="#understanding-results" class="guide-nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Understanding Results</span>
+            </a>
+            <a href="#faq" class="guide-nav-item">
+                <i class="fas fa-question-circle"></i>
+                <span>FAQ</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== QUICK START ========== -->
+<section class="guide-section" id="quick-start">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-rocket text-primary me-2"></i>
+                Quick Start Guide
+            </h2>
+            <p class="section-subtitle">Get started in 5 simple steps</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4>Create Account</h4>
+                    <p>Sign up for a free account to save your predictions and access history.</p>
+                    <ul class="step-list">
+                        <li>Click "Sign Up" on the homepage</li>
+                        <li>Enter your details</li>
+                        <li>Verify your email</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4>Navigate to Predict</h4>
+                    <p>Go to the prediction page from the main navigation menu.</p>
+                    <ul class="step-list">
+                        <li>Click "Predict" in the top menu</li>
+                        <li>Or use the quick predict button</li>
+                        <li>Ensure you're logged in</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4>Enter Soil Data</h4>
+                    <p>Input your soil and weather parameters accurately.</p>
+                    <ul class="step-list">
+                        <li>N, P, K values from soil test</li>
+                        <li>Current temperature & humidity</li>
+                        <li>pH level and rainfall data</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h4>Get Prediction</h4>
+                    <p>Click predict to get AI-powered crop recommendations.</p>
+                    <ul class="step-list">
+                        <li>Review your inputs</li>
+                        <li>Click "Predict" button</li>
+                        <li>Wait for AI analysis</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <h4>Save & Implement</h4>
+                    <p>Save the recommendation and implement it in your farming.</p>
+                    <ul class="step-list">
+                        <li>Save prediction to history</li>
+                        <li>View detailed crop info</li>
+                        <li>Plan your cultivation</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <h4>Track Results</h4>
+                    <p>Monitor your predictions and actual results over time.</p>
+                    <ul class="step-list">
+                        <li>Access prediction history</li>
+                        <li>Compare multiple predictions</li>
+                        <li>Update based on results</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section class="guide-section bg-light" id="how-it-works">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-cogs text-primary me-2"></i>
+                How Our System Works
+            </h2>
+            <p class="section-subtitle">The technology behind accurate crop recommendations</p>
+        </div>
+        
+        <div class="process-flow">
+            <div class="process-step">
+                <div class="process-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h4>Data Collection</h4>
+                <p>We analyze thousands of soil samples and crop performance data points.</p>
+            </div>
+            
+            <div class="process-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            
+            <div class="process-step">
+                <div class="process-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h4>AI Training</h4>
+                <p>Machine learning models are trained on historical agricultural data.</p>
+            </div>
+            
+            <div class="process-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            
+            <div class="process-step">
+                <div class="process-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h4>Pattern Recognition</h4>
+                <p>The system identifies patterns between soil conditions and crop success.</p>
+            </div>
+            
+            <div class="process-arrow">
+                <i class="fas fa-arrow-right"></i>
+            </div>
+            
+            <div class="process-step">
+                <div class="process-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h4>Prediction</h4>
+                <p>Real-time recommendations based on your specific conditions.</p>
+            </div>
+        </div>
+        
+        <div class="tech-stack mt-5">
+            <h4 class="text-center mb-4">Technology Stack</h4>
+            <div class="row">
+                <div class="col-6 col-md-3">
+                    <div class="tech-item">
+                        <i class="fab fa-python"></i>
+                        <span>Python</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="tech-item">
+                        <i class="fas fa-robot"></i>
+                        <span>Machine Learning</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="tech-item">
+                        <i class="fab fa-js"></i>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="tech-item">
+                        <i class="fas fa-database"></i>
+                        <span>Database</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== PREDICTION GUIDE ========== -->
+<section class="guide-section" id="prediction-guide">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-leaf text-success me-2"></i>
+                Making Accurate Predictions
+            </h2>
+            <p class="section-subtitle">Tips for getting the best crop recommendations</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="guide-card">
+                    <h4><i class="fas fa-tint text-info me-2"></i>Soil Nutrient Guidelines</h4>
+                    <div class="parameter-guide">
+                        <div class="parameter">
+                            <span class="param-name">Nitrogen (N)</span>
+                            <span class="param-range">Optimal: 50-120 mg/kg</span>
+                            <div class="param-bar">
+                                <div class="param-fill low"></div>
+                                <div class="param-fill optimal"></div>
+                                <div class="param-fill high"></div>
+                            </div>
+                            <small>For leafy vegetables: Higher N</small>
+                        </div>
+                        
+                        <div class="parameter">
+                            <span class="param-name">Phosphorus (P)</span>
+                            <span class="param-range">Optimal: 15-30 mg/kg</span>
+                            <div class="param-bar">
+                                <div class="param-fill low"></div>
+                                <div class="param-fill optimal"></div>
+                                <div class="param-fill high"></div>
+                            </div>
+                            <small>For root crops: Higher P</small>
+                        </div>
+                        
+                        <div class="parameter">
+                            <span class="param-name">Potassium (K)</span>
+                            <span class="param-range">Optimal: 100-200 mg/kg</span>
+                            <div class="param-bar">
+                                <div class="param-fill low"></div>
+                                <div class="param-fill optimal"></div>
+                                <div class="param-fill high"></div>
+                            </div>
+                            <small>For fruits: Higher K</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="guide-card">
+                    <h4><i class="fas fa-thermometer-half text-warning me-2"></i>Environmental Factors</h4>
+                    <div class="tips-list">
+                        <div class="tip-item">
+                            <i class="fas fa-temperature-high"></i>
+                            <div>
+                                <strong>Temperature:</strong> Measure at 2 PM for daily high
+                            </div>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-tint"></i>
+                            <div>
+                                <strong>Humidity:</strong> Morning readings are most accurate
+                            </div>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-water"></i>
+                            <div>
+                                <strong>Rainfall:</strong> Use monthly average for best results
+                            </div>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-vial"></i>
+                            <div>
+                                <strong>pH Level:</strong> Test soil from multiple locations
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>Pro Tip:</strong> Use "Sample Data" button to see example inputs
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="guide-card">
+                    <h4><i class="fas fa-clock text-primary me-2"></i>Best Practices</h4>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="practice-item">
+                                <div class="practice-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <h5>Seasonal Timing</h5>
+                                <p>Make predictions 2-3 weeks before planting season for optimal planning.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="practice-item">
+                                <div class="practice-icon">
+                                    <i class="fas fa-map-marked-alt"></i>
+                                </div>
+                                <h5>Location Data</h5>
+                                <p>Use accurate local weather data for your specific farm location.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="practice-item">
+                                <div class="practice-icon">
+                                    <i class="fas fa-history"></i>
+                                </div>
+                                <h5>Historical Comparison</h5>
+                                <p>Compare predictions with previous years' actual results.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== UNDERSTANDING RESULTS ========== -->
+<section class="guide-section bg-light" id="understanding-results">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-chart-bar text-primary me-2"></i>
+                Understanding Your Results
+            </h2>
+            <p class="section-subtitle">How to interpret and use crop recommendations</p>
+        </div>
+        
+        <div class="results-guide">
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="result-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div>
+                        <h4>Primary Recommendation</h4>
+                        <p class="text-muted">The most suitable crop for your conditions</p>
+                    </div>
+                </div>
+                <div class="result-body">
+                    <p>This is the crop with the highest predicted success rate based on your input parameters. 
+                    Consider this as your first choice for cultivation.</p>
+                </div>
+            </div>
+            
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="result-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <h4>Confidence Score</h4>
+                        <p class="text-muted">How reliable is this recommendation</p>
+                    </div>
+                </div>
+                <div class="result-body">
+                    <div class="confidence-levels">
+                        <div class="level">
+                            <span class="level-indicator high"></span>
+                            <span class="level-text">High (80-100%)</span>
+                            <span class="level-desc">Strong recommendation</span>
+                        </div>
+                        <div class="level">
+                            <span class="level-indicator medium"></span>
+                            <span class="level-text">Medium (60-79%)</span>
+                            <span class="level-desc">Good alternative</span>
+                        </div>
+                        <div class="level">
+                            <span class="level-indicator low"></span>
+                            <span class="level-text">Low (below 60%)</span>
+                            <span class="level-desc">Consider soil improvement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="result-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div>
+                        <h4>Alternative Crops</h4>
+                        <p class="text-muted">Other viable options to consider</p>
+                    </div>
+                </div>
+                <div class="result-body">
+                    <p>If the primary crop isn't suitable for your market or preferences, 
+                    these alternatives also have good success potential with your soil conditions.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="interpretation-guide mt-5">
+            <h4 class="text-center mb-4">Result Interpretation Matrix</h4>
+            <div class="table-responsive">
+                <table class="table interpretation-table">
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Recommended Action</th>
+                            <th>Timeline</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>High confidence + Preferred crop</td>
+                            <td>Proceed with planting immediately</td>
+                            <td>Current season</td>
+                        </tr>
+                        <tr>
+                            <td>Medium confidence + Good market</td>
+                            <td>Consider with soil amendments</td>
+                            <td>Next season</td>
+                        </tr>
+                        <tr>
+                            <td>Multiple good options</td>
+                            <td>Choose based on market demand</td>
+                            <td>Current season</td>
+                        </tr>
+                        <tr>
+                            <td>Low confidence all crops</td>
+                            <td>Improve soil before planting</td>
+                            <td>2-3 months preparation</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FAQ SECTION ========== -->
+<section class="guide-section" id="faq">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-question-circle text-primary me-2"></i>
+                Frequently Asked Questions
+            </h2>
+            <p class="section-subtitle">Common questions about using our system</p>
+        </div>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">
+                    How accurate are the predictions?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Our AI model has an accuracy of 85-92% based on validation with historical data. 
+                    Accuracy depends on how precise your input parameters are.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can I use the system without soil test data?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>While we recommend soil testing for best results, you can use estimated values 
+                    based on your soil type and previous fertilizer applications.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    How often should I make predictions?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>We recommend making predictions:
+                    <ul>
+                        <li>Before each planting season</li>
+                        <li>After significant soil amendments</li>
+                        <li>When changing crop rotation patterns</li>
+                    </ul>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    What crops are supported by the system?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>We currently support 22 major crops including rice, wheat, maize, cotton, 
+                    sugarcane, various vegetables, and fruits commonly grown in your region.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can I export my prediction history?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes, logged-in users can export their prediction history as CSV or PDF 
+                    from the Profile section for record keeping and analysis.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Is there a mobile app available?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Currently we offer a mobile-responsive website. A dedicated mobile app 
+                    is under development and will be released in the next quarter.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== VIDEO TUTORIAL ========== -->
+<section class="guide-section bg-light" id="video-tutorial">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-video text-primary me-2"></i>
+                Video Tutorial
+            </h2>
+            <p class="section-subtitle">Watch how to use the system effectively</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <h4>Complete System Walkthrough</h4>
+                        <p>15-minute tutorial covering all features</p>
+                    </div>
+                    <div class="video-captions">
+                        <div class="caption-item">
+                            <span class="caption-time">00:00 - 03:00</span>
+                            <span class="caption-text">Introduction & Account Setup</span>
+                        </div>
+                        <div class="caption-item">
+                            <span class="caption-time">03:01 - 07:30</span>
+                            <span class="caption-text">Making Your First Prediction</span>
+                        </div>
+                        <div class="caption-item">
+                            <span class="caption-time">07:31 - 12:00</span>
+                            <span class="caption-text">Understanding Results & Reports</span>
+                        </div>
+                        <div class="caption-item">
+                            <span class="caption-time">12:01 - 15:00</span>
+                            <span class="caption-text">Advanced Features & Tips</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SUPPORT CTA ========== -->
+<section class="support-cta">
+    <div class="container">
+        <div class="cta-content text-center">
+            <h2>Need More Help?</h2>
+            <p>Our support team is ready to assist you with any questions</p>
+            <div class="cta-buttons">
+                <a href="{% url 'contact' %}" class="btn btn-primary">
+                    <i class="fas fa-headset me-2"></i>Contact Support
+                </a>
+                <a href="{% url 'predict_crop' %}" class="btn btn-outline-light">
+                    <i class="fas fa-play-circle me-2"></i>Try Prediction Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/guide.js' %}"></script>
+{% endblock %}

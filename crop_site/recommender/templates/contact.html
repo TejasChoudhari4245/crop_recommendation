@@ -1,0 +1,362 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact Us - Smart Crop Recommendation{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ========== CONTACT HERO ========== -->
+<section class="contact-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Get in <span class="highlight">Touch</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Have questions about our crop recommendation system? We're here to help!
+                        Contact our team for support, partnerships, or any inquiries.
+                    </p>
+                    
+                    <div class="contact-actions">
+                        <a href="#contact-form" class="btn btn-primary">
+                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        </a>
+                        <a href="tel:+919876543210" class="btn btn-outline-light">
+                            <i class="fas fa-phone me-2"></i>Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="hero-image">
+                    <img src="{% static 'images/carousel3.png' %}" alt="About Us" class="img-fluid">
+                    <div class="floating-badge">
+                        <i class="fas fa-headset"></i>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CONTACT INFO ========== -->
+<section class="contact-info">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">How Can We Help You?</h2>
+            <p class="section-subtitle">Multiple ways to reach our support team</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Phone -->
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h4>Call Us</h4>
+                    <p>Available Monday to Friday, 9 AM - 6 PM</p>
+                    <a href="tel:+919876543210" class="info-link">
+                        +91 98765 43210
+                    </a>
+                    <small class="text-muted d-block mt-2">Emergency support available 24/7</small>
+                </div>
+            </div>
+            
+            <!-- Email -->
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h4>Email Us</h4>
+                    <p>We'll respond within 24 hours</p>
+                    <a href="mailto:support@croprecommend.com" class="info-link">
+                        support@croprecommend.com
+                    </a>
+                    <a href="mailto:info@croprecommend.com" class="info-link d-block">
+                        info@croprecommend.com
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Location -->
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h4>Visit Us</h4>
+                    <p>Our office location</p>
+                    <address class="info-address">
+                        Smart Crop Solutions<br>
+                        123 Agriculture Tech Park<br>
+                        Bengaluru, Karnataka 560001<br>
+                        India
+                    </address>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CONTACT FORM ========== -->
+<section class="contact-form-section" id="contact-form">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="form-wrapper">
+                    <div class="form-header text-center">
+                        <h2 class="form-title">Send Us a Message</h2>
+                        <p class="form-subtitle">Fill out the form below and we'll get back to you as soon as possible</p>
+                    </div>
+                    
+                    <form id="contactForm" method="POST" action=""{% url 'contact' %}">
+                        {% csrf_token %}
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">
+                                    <i class="fas fa-user"></i> Full Name *
+                                </label>
+                                <input type="text" 
+                                       id="name" 
+                                       name="name" 
+                                       class="form-control"
+                                       placeholder="Enter your full name"
+                                       required>
+                                <div class="error-message" id="nameError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i> Email Address *
+                                </label>
+                                <input type="email" 
+                                       id="email" 
+                                       name="email" 
+                                       class="form-control"
+                                       placeholder="Enter your email"
+                                       required>
+                                <div class="error-message" id="emailError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">
+                                    <i class="fas fa-phone"></i> Phone Number
+                                </label>
+                                <input type="tel" 
+                                       id="phone" 
+                                       name="phone" 
+                                       class="form-control"
+                                       placeholder="Enter your phone number">
+                                <div class="error-message" id="phoneError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">
+                                    <i class="fas fa-tag"></i> Subject *
+                                </label>
+                                <select id="subject" name="subject" class="form-control" required>
+                                    <option value="" disabled selected>Select a subject</option>
+                                    <option value="support">Technical Support</option>
+                                    <option value="sales">Sales Inquiry</option>
+                                    <option value="partnership">Partnership</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <div class="error-message" id="subjectError"></div>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="message">
+                                    <i class="fas fa-comment"></i> Message *
+                                </label>
+                                <textarea id="message" 
+                                          name="message" 
+                                          class="form-control"
+                                          rows="6"
+                                          placeholder="Please describe your inquiry in detail..."
+                                          required></textarea>
+                                <div class="char-count">
+                                    <span id="charCount">0</span> / 500 characters
+                                </div>
+                                <div class="error-message" id="messageError"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- File Upload -->
+                        <div class="form-group">
+                            <label for="attachment">
+                                <i class="fas fa-paperclip"></i> Attach Files (Optional)
+                            </label>
+                            <div class="file-upload">
+                                <input type="file" 
+                                       id="attachment" 
+                                       name="attachment"
+                                       accept=".pdf,.doc,.docx,.jpg,.png"
+                                       multiple>
+                                <label for="attachment" class="file-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Choose files or drag & drop here</span>
+                                    <small>Max file size: 5MB each (PDF, DOC, JPG, PNG)</small>
+                                </label>
+                                <div class="file-list" id="fileList"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-submit">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                <span id="submitText">Send Message</span>
+                                <div class="spinner" id="submitSpinner"></div>
+                            </button>
+                            
+                            <div class="form-note">
+                                <i class="fas fa-info-circle"></i>
+                                Fields marked with * are required
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% comment %} <!-- ========== FAQ SECTION ========== -->
+<section class="faq-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Quick answers to common questions</p>
+        </div>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">
+                    How long does it take to get a response?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>We typically respond within 24 hours on business days. For urgent matters, please call our support number.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Is the crop recommendation service free?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes, our basic crop recommendation service is completely free for individual farmers. We offer premium features for commercial farming operations.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Do you provide technical support for the mobile app?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Absolutely! We provide technical support for all our platforms - web, Android, and iOS applications.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can I request features for the platform?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes, we welcome feature requests! Please use the "Feedback" option in the contact form to submit your suggestions.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Do you offer training for farmers?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes, we conduct regular training sessions and webinars. Contact our partnership team for more information.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> {% endcomment %}
+
+<!-- ========== MAP SECTION ========== -->
+<section class="map-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Our Location</h2>
+            <p class="section-subtitle">Visit our office or connect with regional representatives</p>
+        </div>
+        
+        <div class="map-container">
+            <div class="map-wrapper">
+                <!-- Google Maps Embed -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.646210851691!2d77.59429631527965!3d12.934528990883798!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae15c49c040309%3A0x6553433f72187b11!2sBangalore%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1622541234567!5m2!1sen!2sin"
+                    width="100%" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    title="Our Location">
+                </iframe>
+            </div>
+            
+            <div class="map-info">
+                <div class="info-item">
+                    <h5><i class="fas fa-clock"></i> Office Hours</h5>
+                    <p>Monday - Friday: 9:00 AM - 6:00 PM<br>
+                    Saturday: 10:00 AM - 4:00 PM<br>
+                    Sunday: Closed</p>
+                </div>
+                
+                <div class="info-item">
+                    <h5><i class="fas fa-car"></i> Parking</h5>
+                    <p>Free parking available in the building premises</p>
+                </div>
+                
+                <div class="info-item">
+                    <h5><i class="fas fa-subway"></i> Public Transport</h5>
+                    <p>Nearest Metro: MG Road Station (500m)<br>
+                    Bus Stop: Agriculture Park (100m)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CONTACT CTA ========== -->
+<section class="contact-cta">
+    <div class="container">
+        <div class="cta-content text-center">
+            <h2>Still Have Questions?</h2>
+            <p>Can't find what you're looking for? Our team is ready to assist you.</p>
+            <div class="cta-buttons">
+                <a href="mailto:support@croprecommend.com" class="btn btn-light">
+                    <i class="fas fa-envelope me-2"></i>Email Support
+                </a>
+                <a href="tel:+919876543210" class="btn btn-outline-light">
+                    <i class="fas fa-phone me-2"></i>Call Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/contact.js' %}"></script>
+{% endblock %}

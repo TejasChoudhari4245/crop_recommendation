@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Crop Recommendation - Predict{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/predict.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ========== PREDICT SECTION ========== -->
+<section class="predict-section py-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- Left: Prediction Form -->
+            <div class="col-lg-8">
+                <div class="predict-card shadow-sm rounded-4 p-4 bg-white">
+
+                    <h3 class="fw-bold mb-2">
+                        <i class="fas fa-flask text-success me-2"></i>
+                        Crop Recommendation
+                    </h3>
+
+                    <p class="text-muted mb-4">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Enter numeric values (Humidity 0–100, pH 0–14)
+                    </p>
+
+                    <form id="predictForm">
+
+                       <!-- templates/predict.html - Update the form section -->
+<div class="row g-3">
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">N</label>
+        <input type="number" class="form-control" name="N" placeholder="e.g., 90" required>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">P</label>
+        <input type="number" class="form-control" name="P" placeholder="e.g., 90" required>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">K</label>
+        <input type="number" class="form-control" name="K" placeholder="e.g., 90" required>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">Temperature</label>
+        <input type="number" class="form-control" name="temperature" placeholder="e.g., 30" step="0.1" required>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">Humidity</label>
+        <input type="number" class="form-control" name="humidity" placeholder="e.g., 80" step="0.1" required>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">pH</label>
+        <input type="number" step="0.1" class="form-control" name="ph" placeholder="e.g., 6.5" required>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label fw-semibold">Rainfall</label>
+        <input type="number" class="form-control" name="rainfall" placeholder="e.g., 200" step="0.1" required>
+    </div>
+</div>
+                        <div class="d-flex gap-2 mt-4">
+
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-leaf me-2"></i>Predict
+                            </button>
+
+                            <button type="button" class="btn btn-outline-secondary" id="sampleBtn">
+                                <i class="fas fa-bolt me-2"></i>Use Sample
+                            </button>
+
+                            <button type="button" class="btn btn-outline-danger" id="resetBtn">
+                                <i class="fas fa-rotate-left me-2"></i>Reset
+                            </button>
+
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right: Tips Panel -->
+            <div class="col-lg-4">
+
+                <div class="info-box shadow-sm rounded-4 p-4 bg-white mb-3">
+                    <h5 class="fw-bold">
+                        <i class="fas fa-lightbulb text-warning me-2"></i>Tips
+                    </h5>
+                    <ul class="mt-3 small">
+                        <li>Use realistic local values for temperature, humidity & rainfall.</li>
+                        <li>Soil pH valid range 0–14 (most crops prefer ~6–7).</li>
+                        <li>Save multiple predictions and compare in your History.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box shadow-sm rounded-4 p-4 bg-white">
+                    <h5 class="fw-bold">
+                        <i class="fas fa-question-circle text-primary me-2"></i>What is N-P-K?
+                    </h5>
+                    <p class="small mt-2">
+                        N (Nitrogen), P (Phosphorus), K (Potassium) — key soil nutrients
+                        affecting crop growth.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- ========== END PREDICT SECTION ========== -->
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/predict.js' %}"></script>
+<script>
+    console.log("Predict page JS loaded");
+</script>
+{% endblock %}

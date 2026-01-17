@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home - Smart Crop Recommendation System{% endblock %}
+
+{% block page_css %}
+<!-- Home page specific CSS -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- ========== HERO SECTION ========== -->
+
+<section class="hero-section py-5">
+    <div class="container">
+        <div class="row align-items-center rounded-4 p-4 p-md-5 hero-container">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6">
+                <h1 class="fw-bold mb-3">
+                    Smart Crop Recommendation
+                </h1>
+
+                <p class="mb-4 hero-subtitle">
+                    Enter soil & weather parameters to get instant, ML-powered crop suggestions.
+                    Clean UI, secure accounts, and detailed history — all in one place.
+                </p>
+
+                <!-- BUTTONS -->
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="{% url 'login' %}" class="btn btn-light fw-semibold px-4">
+                        <i class="fas fa-user me-2"></i>User Login
+                    </a>
+
+                    <a href="{% url 'signup' %}" class="btn btn-outline-light fw-semibold px-4">
+                        <i class="fas fa-user-plus me-2"></i>Create Account
+                    </a>
+
+                    <a href="{% url 'admin:login' %}" class="btn btn-outline-light fw-semibold px-4">
+                        <i class="fas fa-lock me-2"></i>Admin Login
+                    </a>
+                </div>
+
+                <p class="small hero-note">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    Your predictions are saved privately in your account.
+                </p>
+
+                <!-- STATS -->
+                <div class="row mt-4 g-3">
+                    <div class="col-6 col-sm-6">
+                        <div class="stat-card rounded-3 p-3 text-center">
+                            <h4 class="mb-0 fw-bold">{{ total_users }}</h4>
+                            <small>Users</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-6">
+                        <div class="stat-card rounded-3 p-3 text-center">
+                            <h4 class="mb-0 fw-bold">{{ total_predictions }}</h4>
+                            <small>Predictions</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT IMAGE -->
+            <div class="col-lg-6 mt-4 mt-lg-0">
+                <div class="hero-image-container">
+                    <img src="{% static 'images/carousel1.png' %}" 
+                         class="hero-image img-fluid rounded-4 shadow"
+                         alt="Crop Recommendation System">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block page_js %}
+<!-- Home page specific JS -->
+<script src="{% static 'js/home.js' %}"></script>
+{% endblock %}

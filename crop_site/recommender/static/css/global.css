@@ -1,0 +1,772 @@
+/* ========== MODERN NAVBAR STYLES ========== */
+.navbar {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 12px 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Scroll effect */
+.navbar.scrolled {
+    padding: 8px 0;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, #229954 0%, #27ae60 100%) !important;
+}
+
+/* Brand Logo with Animation */
+.navbar-brand {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding: 5px 0;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.navbar-brand i {
+    color: #fff;
+    font-size: 2rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover i {
+    transform: rotate(15deg) scale(1.1);
+    color: #f1c40f;
+}
+
+/* Animated underline for brand */
+.navbar-brand::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f1c40f, #e74c3c);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+}
+
+.navbar-brand:hover::after {
+    width: 100%;
+}
+
+/* Nav Links - Modern Design */
+.nav-link {
+    font-weight: 600;
+    padding: 10px 20px !important;
+    margin: 0 8px;
+    border-radius: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.3px;
+    color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Hover Effect with Gradient Background */
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.7s ease;
+}
+
+.nav-link:hover::before {
+    left: 100%;
+}
+
+.nav-link:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    color: #fff !important;
+}
+
+/* Active Link Glow Effect */
+.nav-link.active {
+    background: linear-gradient(135deg, rgba(241, 196, 15, 0.9), rgba(230, 126, 34, 0.8));
+    box-shadow: 0 6px 15px rgba(241, 196, 15, 0.4);
+    color: #fff !important;
+    animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 6px 15px rgba(241, 196, 15, 0.4); }
+    50% { box-shadow: 0 6px 25px rgba(241, 196, 15, 0.6); }
+    100% { box-shadow: 0 6px 15px rgba(241, 196, 15, 0.4); }
+}
+
+/* Dropdown Menu - Glass Morphism */
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    margin-top: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: dropdownSlide 0.3s ease-out;
+    transform-origin: top center;
+}
+
+@keyframes dropdownSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Dropdown Items */
+.dropdown-item {
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 4px 8px;
+    font-weight: 500;
+    color: #2c3e50;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dropdown-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: #2ecc71;
+    transform: scaleY(0);
+    transition: transform 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: linear-gradient(90deg, rgba(46, 204, 113, 0.1), rgba(46, 204, 113, 0.05));
+    transform: translateX(5px);
+    color: #27ae60;
+}
+
+.dropdown-item:hover::before {
+    transform: scaleY(1);
+}
+
+.dropdown-item i {
+    color: #2ecc71;
+    width: 20px;
+    text-align: center;
+    margin-right: 10px;
+    transition: transform 0.3s ease;
+}
+
+.dropdown-item:hover i {
+    transform: scale(1.2) rotate(5deg);
+}
+
+/* Login/Signup Buttons - Enhanced */
+.btn-outline-light {
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 25px;
+    padding: 8px 25px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-outline-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.7s ease;
+    z-index: -1;
+}
+
+.btn-outline-light:hover::before {
+    left: 100%;
+}
+
+.btn-outline-light:hover {
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    color: #27ae60 !important;
+    border-color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Signup Button - Gradient */
+.nav-link.btn-warning {
+    background: linear-gradient(135deg, #f39c12, #e74c3c);
+    border: none;
+    border-radius: 25px;
+    padding: 10px 25px;
+    color: white !important;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 15px rgba(231, 76, 60, 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link.btn-warning:hover {
+    background: linear-gradient(135deg, #e74c3c, #f39c12);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(231, 76, 60, 0.4);
+}
+
+/* User Dropdown - Special Styling */
+.navbar-nav .dropdown-menu {
+    min-width: 220px;
+    border-top: 3px solid #2ecc71;
+}
+
+.navbar-nav .dropdown-toggle::after {
+    transition: transform 0.3s ease;
+}
+
+.navbar-nav .dropdown-toggle.show::after {
+    transform: rotate(180deg);
+}
+
+/* Mobile Responsive */
+@media (max-width: 992px) {
+    .navbar-collapse {
+        padding: 25px 0;
+        background: rgba(39, 174, 96, 0.98);
+        border-radius: 15px;
+        margin-top: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        animation: slideDown 0.3s ease-out;
+    }
+    
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .nav-link {
+        margin: 8px 0;
+        text-align: center;
+        padding: 12px 20px !important;
+    }
+    
+    .navbar-nav.ms-auto {
+        margin-top: 20px;
+        border-top: 2px solid rgba(255, 255, 255, 0.15);
+        padding-top: 20px;
+    }
+    
+    .btn-outline-light, .nav-link.btn-warning {
+        width: 100%;
+        margin: 5px 0;
+        text-align: center;
+    }
+}
+
+/* Notification Badge - Animated */
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 2s infinite;
+    box-shadow: 0 3px 10px rgba(231, 76, 60, 0.4);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Toggle Button Animation */
+.navbar-toggler {
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    padding: 8px 12px;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler:hover {
+    border-color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+/* Separator for dropdown */
+.dropdown-divider {
+    margin: 8px 0;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Admin Link Special Styling */
+.nav-link.text-warning {
+    color: #f1c40f !important;
+    background: rgba(241, 196, 15, 0.1);
+    border: 1px solid rgba(241, 196, 15, 0.3);
+}
+
+.nav-link.text-warning:hover {
+    background: rgba(241, 196, 15, 0.2);
+    color: #f39c12 !important;
+}
+
+
+/* ========== FOOTER STYLES ========== */
+
+.footer {
+    padding: 3rem 0 1.5rem;
+    background: linear-gradient(135deg, #1b5e20, #2e7d32, #388e3c) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background pattern */
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 20%);
+    pointer-events: none;
+}
+
+/* Brand Section */
+.footer-brand {
+    display: flex;
+    align-items: center;
+}
+
+.footer-brand i {
+    color: #a5d6a7;
+}
+
+.footer-text {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-top: 1rem;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.social-icon:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.social-icon i {
+    font-size: 1rem;
+}
+
+/* Footer Headings */
+.footer-heading {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.footer-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: #a5d6a7;
+    border-radius: 2px;
+}
+
+/* Footer Links */
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: #fff;
+    transform: translateX(5px);
+    text-decoration: none;
+}
+
+.footer-links a i {
+    font-size: 0.8rem;
+    color: #a5d6a7;
+    transition: transform 0.3s ease;
+}
+
+.footer-links a:hover i {
+    transform: rotate(90deg);
+}
+
+/* Contact Info */
+.footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.footer-contact i {
+    color: #a5d6a7;
+    margin-top: 0.25rem;
+    min-width: 20px;
+}
+
+/* Newsletter */
+.newsletter h6 {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.newsletter .form-control {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.newsletter .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.newsletter .form-control:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+    box-shadow: 0 0 0 0.25rem rgba(165, 214, 167, 0.25);
+}
+
+.newsletter .btn-light {
+    background: #a5d6a7 !important;
+    color: #1b5e20 !important;
+    border: none;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.newsletter .btn-light:hover {
+    background: #c8e6c9 !important;
+    transform: translateX(2px);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.footer-bottom .fa-heart {
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ========== RESPONSIVE STYLES ========== */
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    .footer {
+        padding: 4rem 0 2rem;
+    }
+    
+    .footer-text {
+        font-size: 1rem;
+    }
+    
+    .footer-heading {
+        font-size: 1.2rem;
+    }
+    
+    .footer-links a,
+    .footer-contact li {
+        font-size: 0.95rem;
+    }
+}
+
+/* Medium devices (tablets, 768px to 991px) */
+@media (max-width: 991px) and (min-width: 768px) {
+    .footer {
+        padding: 3rem 0 1.5rem;
+    }
+    
+    .footer > .container > .row > div {
+        margin-bottom: 2rem;
+    }
+    
+    .footer-heading::after {
+        width: 30px;
+    }
+}
+
+/* Small devices (landscape phones, 576px to 767px) */
+@media (max-width: 767px) and (min-width: 576px) {
+    .footer {
+        padding: 2.5rem 0 1.25rem;
+    }
+    
+    .footer-brand {
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+    }
+    
+    .footer-text {
+        text-align: center;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+    
+    .footer-heading {
+        text-align: center;
+    }
+    
+    .footer-heading::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .footer-links,
+    .footer-contact {
+        text-align: center;
+    }
+    
+    .footer-links a {
+        justify-content: center;
+    }
+    
+    .footer-contact li {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .newsletter {
+        text-align: center;
+    }
+    
+    .footer-bottom .row > div {
+        text-align: center !important;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (max-width: 575px) {
+    .footer {
+        padding: 2rem 0 1rem;
+    }
+    
+    .footer > .container > .row > div {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .footer-brand {
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-text {
+        text-align: center;
+        font-size: 0.9rem;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+    
+    .footer-heading {
+        text-align: center;
+        font-size: 1rem;
+    }
+    
+    .footer-heading::after {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 30px;
+    }
+    
+    .footer-links {
+        text-align: center;
+    }
+    
+    .footer-links a {
+        justify-content: center;
+        font-size: 0.85rem;
+    }
+    
+    .footer-contact {
+        text-align: center;
+    }
+    
+    .footer-contact li {
+        justify-content: center;
+        font-size: 0.85rem;
+        text-align: center;
+    }
+    
+    .footer-contact i {
+        margin-right: 0.5rem;
+        margin-top: 0;
+    }
+    
+    .newsletter {
+        text-align: center;
+    }
+    
+    .newsletter h6 {
+        font-size: 0.9rem;
+    }
+    
+    .newsletter .form-control {
+        font-size: 0.85rem;
+    }
+    
+    .footer-bottom {
+        text-align: center;
+    }
+    
+    .footer-bottom .row > div {
+        text-align: center !important;
+        margin-bottom: 0.5rem;
+    }
+    
+    .footer-bottom p {
+        font-size: 0.8rem;
+    }
+}
+
+/* Very small devices (less than 375px) */
+@media (max-width: 374px) {
+    .footer {
+        padding: 1.5rem 0 1rem;
+    }
+    
+    .social-icon {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .social-icon i {
+        font-size: 0.9rem;
+    }
+    
+    .footer-text {
+        font-size: 0.85rem;
+    }
+    
+    .footer-links a,
+    .footer-contact li {
+        font-size: 0.8rem;
+    }
+    
+    .newsletter .input-group {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .newsletter .btn-light {
+        width: 100%;
+    }
+}
+
+
+/* Style logout form button to look like dropdown item */
+.dropdown-menu form .dropdown-item {
+    padding: 0.25rem 1rem;
+    margin: 0;
+    border-radius: 0;
+}
+
+.dropdown-menu form .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #dc3545;
+}

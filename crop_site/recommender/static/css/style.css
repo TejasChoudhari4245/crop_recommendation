@@ -1,0 +1,271 @@
+/* ========== HOME PAGE STYLES ========== */
+
+
+/* Hero Section */
+.hero-section {
+    min-height: auto;
+    display: flex;
+    align-items: center;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    position: relative;
+}
+
+
+/* Alternative: If you don't have a background image, use solid gradient */
+.hero-section {
+    background: 
+      linear-gradient(135deg, rgba(46, 125, 50, 0.9), rgba(102, 187, 106, 0.9)),
+      url("/static/images/carousel1.png");
+      
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Hero Container */
+.hero-container {
+    background: rgba(255, 255, 255, 0.1) !important; /* Semi-transparent overlay */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    min-height: auto;
+    height: auto;
+    padding: 2rem !important;
+    margin: 0;
+    border-radius: 20px !important;
+}
+
+/* Add pattern overlay on container */
+.hero-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-container > * {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-subtitle {
+    opacity: 0.95;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem !important;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.hero-note {
+    opacity: 0.9;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    display: inline-block;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Hero Image Container */
+.hero-image-container {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 180px;
+    max-height: 280px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-image {
+    width: 100% !important; /* Force full width */
+    height: 100% !important; /* Force full height */
+    max-height: 280px !important; /* Match container max-height */
+    object-fit: cover !important; /* Changed from contain to cover */
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
+    border-radius: 1rem; /* Match rounded-4 (16px) */
+}
+
+.hero-image:hover {
+    transform: scale(1.05);
+}
+
+/* Stats Cards */
+.stat-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    padding: 1rem !important;
+    margin: 0 !important;
+    border-radius: 15px !important;
+}
+
+.stat-card:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card h4 {
+    font-size: 2rem !important;
+    color: #fff;
+    margin: 0 !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.stat-card small {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.85rem !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn-light {
+    background: #fff !important;
+    color: #2e7d32 !important;
+    border: none !important;
+    transition: all 0.3s ease !important;
+    padding: 0.75rem 1.5rem !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    border-radius: 50px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+}
+
+.btn-light:hover {
+    background: #f8f9fa !important;
+    color: #1b5e20 !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+}
+
+.btn-outline-light {
+    border: 2px solid #fff !important;
+    transition: all 0.3s ease !important;
+    padding: 0.75rem 1.5rem !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    border-radius: 50px !important;
+    background: transparent !important;
+    color: #fff !important;
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: #fff !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Heading */
+.hero-container h1 {
+    font-size: 2.5rem !important;
+    margin-bottom: 1rem !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-weight: 800 !important;
+}
+
+/* Button container */
+.d-flex.flex-wrap.gap-3.mb-4 {
+    margin-bottom: 1.5rem !important;
+    gap: 1rem !important;
+}
+
+/* ========== RESPONSIVE STYLES ========== */
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    .hero-image-container {
+        min-height: 300px;
+        max-height: 400px;
+        height: 400px;
+    }
+    
+    .hero-image {
+        max-height: 400px !important;
+        height: 400px !important;
+    }
+}
+
+/* Medium devices (tablets, 768px to 991px) */
+@media (max-width: 991px) and (min-width: 768px) {
+    .hero-image-container {
+        min-height: 250px;
+        max-height: 320px;
+        height: 320px;
+        margin-top: 1.5rem !important;
+    }
+    
+    .hero-image {
+        max-height: 320px !important;
+        height: 320px !important;
+    }
+}
+
+/* Small devices (landscape phones, 576px to 767px) */
+@media (max-width: 767px) and (min-width: 576px) {
+    .hero-image-container {
+        min-height: 220px;
+        max-height: 280px;
+        height: 280px;
+        margin-top: 1.5rem !important;
+    }
+    
+    .hero-image {
+        max-height: 280px !important;
+        height: 280px !important;
+    }
+}
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (max-width: 575px) {
+    .hero-image-container {
+        min-height: 180px;
+        max-height: 220px;
+        height: 220px;
+        margin-top: 1rem !important;
+    }
+    
+    .hero-image {
+        max-height: 220px !important;
+        height: 220px !important;
+    }
+}
+/* Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-container {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-image {
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
